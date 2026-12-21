@@ -132,7 +132,7 @@ def main():
     v = sp.add_parser("video")
     v.add_argument("--prompt", required=True); v.add_argument("--img", required=True)
     v.add_argument("--modelo", default="omni"); v.add_argument("--seg", type=int, default=6)
-    v.add_argument("--res", default="720p"); v.add_argument("--formato", default="9:16"); v.add_argument("--out", required=True)
+    v.add_argument("--res", default="360p"); v.add_argument("--formato", default="9:16"); v.add_argument("--out", required=True)
     b = sp.add_parser("bajar"); b.add_argument("url"); b.add_argument("out")
     a = p.parse_args()
     if a.cmd == "saldo":
