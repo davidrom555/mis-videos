@@ -1,0 +1,10 @@
+VERSIÓN ADAPTADA PARA LA NUBE LINUX (Claude Code en la web)
+
+- No usa Homebrew ni instalar.sh (ese es solo para Mac; no lo corras acá).
+- El script de configuración del entorno instala solo: ffmpeg, VideoWipe (~/videowipe/.venv),
+  whisper-cli y el modelo ggml-large-v3-turbo.bin, y copia esta skill a
+  ~/.claude/skills/replicar-anuncios y el proyecto a ~/REPLICAS.
+- Cambios respecto del kit original:
+  * proyecto/armar.py usa FF='ffmpeg'; FP='ffprobe' (los del sistema).
+  * skill/replicar-anuncios/SKILL.md ya no exige macOS y apunta al ffmpeg del sistema.
+- La clave de ElevenLabs va en ~/REPLICAS/.env (nunca en este repo).

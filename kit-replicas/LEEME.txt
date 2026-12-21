@@ -1,0 +1,38 @@
+KIT PARA REPLICAR ANUNCIOS AL ESPAÑOL (Claude Code + ElevenLabs)
+=================================================================
+
+Qué hace: tomás un anuncio en otro idioma y Claude te lo devuelve en español,
+con los subtítulos originales borrados, voces de ElevenLabs, música, subtítulos
+nuevos en cajas, gancho rojo y tarjeta de oferta.
+
+QUÉ NECESITÁS
+- Mac con chip Apple (M1, M2, M3 o M4) y 16 GB de RAM o más, unos 20 GB libres.
+- La app de Claude (claude.ai/download) con plan Pro o Max, para usar Claude Code.
+- Cuenta de ElevenLabs con plan Creator o superior (elevenlabs.io).
+
+INSTALACIÓN (una sola vez, 15-30 minutos)
+1. Descomprimí este zip (por ejemplo en Descargas).
+2. Abrí la app Terminal (Cmd + Espacio, escribí "Terminal").
+3. Escribí  bash  y un espacio, arrastrá el archivo instalar.sh a la Terminal y apretá Enter.
+   Si te pide la contraseña de la Mac, escribila (no se ve mientras escribís) y Enter.
+4. Cuando diga LISTO, cargá tu clave de ElevenLabs:
+   - En ElevenLabs: Settings -> API Keys -> Create (con permisos de Text to Speech, Music y Voices).
+   - En la Terminal:  open -a TextEdit ~/REPLICAS/.env
+   - Pegá la clave después de ELEVENLABS_API_KEY= , guardá y cerrá.
+   No pegues la clave en el chat de Claude ni se la pases a nadie.
+
+CÓMO USARLO
+1. Abrí la app de Claude, pestaña Code, y elegí la carpeta REPLICAS (está en tu usuario).
+2. Arrastrá los videos al chat y escribí algo como:
+   "Replicá estos anuncios al español con voces de ElevenLabs que vayan con cada personaje.
+    Mi marca es ____. Borrá los subtítulos y poné cajas a los míos, y música según el clima."
+3. Claude usa la skill "replicar-anuncios": borra los subtítulos, traduce, genera voces y
+   música y arma los videos. Los finales quedan en ~/REPLICAS/FINALES.
+
+TIEMPOS Y COSTOS
+- El borrado de subtítulos es lo más lento: 30-60 minutos por video de 5 minutos.
+  Dejá la Mac enchufada.
+- Las voces gastan caracteres de ElevenLabs: un lote de 9 videos largos usa unos 40.000.
+
+SI ALGO FALLA
+Pegale el error a Claude Code y pedile que lo arregle; la skill le dice dónde está todo.
