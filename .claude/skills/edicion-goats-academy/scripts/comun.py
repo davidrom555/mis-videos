@@ -41,6 +41,7 @@ _modelo = None
 def palabras(p, idioma="es"):
     """[(inicio, fin, palabra)] con faster-whisper (modelo small por defecto; WHISPER=large-v3 para más precisión)."""
     global _modelo
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")   # descarga HTTP común: xet usa hosts que la nube bloquea
     from faster_whisper import WhisperModel
     if _modelo is None:
         _modelo = WhisperModel(os.environ.get("WHISPER", "small"), device="cpu", compute_type="int8")
