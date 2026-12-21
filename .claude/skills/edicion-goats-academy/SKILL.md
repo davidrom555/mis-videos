@@ -24,7 +24,9 @@ Variables de uso: `PY=~/.venvs/goats/bin/python` y `S=<carpeta de esta skill>/sc
 
 ## Preferencias del usuario (valen siempre, salvo que pida otra cosa)
 - **Formato 9:16 y entrega en 480×854.**
-- **Modelo de video: Wan 3.0 en 480P** (`--modelo wan --res 480p`, ya es el valor por defecto). Nunca mandar una toma sin resolución: ApiMart cobraría 1080P. Otro modelo, 720p/1080p o `wan3.0-video-prime`, solo si el usuario lo aprueba.
+- **Tomas donde la persona se ve y habla: Wan 3.0 en 480P, por ApiMart** (`--modelo wan --res 480p`, ya es el valor por defecto). Nunca mandar una toma sin resolución: ApiMart cobraría 1080P. Otro modelo, 720p/1080p o `wan3.0-video-prime`, solo si el usuario lo aprueba.
+- **Tomas sin nadie hablando (comida, manos, producto):** `--modelo muse`, lo más barato; llevar a 480×854. Si sale mal, proponer otra opción antes de gastar.
+- **Imágenes:** las hace el usuario en Google Flow (Nano Banana 2); pasarle los textos, no generarlas por ApiMart sin su OK.
 - **Gastar lo menos posible:** duración justa por toma, reutilizar planos e imágenes, y retomar solo lo que de verdad falla.
 - **No generar nada sin el OK explícito del usuario.**
 - Llevar cada toma a 480×854 **antes** de montar y poner textos, para que las letras salgan nítidas:

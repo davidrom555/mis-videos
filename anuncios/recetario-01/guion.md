@@ -1,7 +1,7 @@
 # Anuncio recetario 01 · Cocina Rico
 
 Producto: +1000 Recetas Argentinas para tu Freidora de Aire (PDF digital), $12.990 (antes $31.980), 3 cuotas sin interés de $4.330.
-Destino: cocinarico.com.ar · Formato 9:16, 480P, Wan 3.0 · Imágenes en Google Flow (Nano Banana 2) adjuntando `img/referencia_mujer.jpg`.
+Destino: cocinarico.com.ar · Formato 9:16, 480P · Escenas 1, 2, 4 y 5 (habla): Wan 3.0 · Escena 3 (sin voz): Muse · Imágenes en Google Flow (Nano Banana 2) adjuntando `img/referencia_mujer.jpg`.
 NO generar en ApiMart sin el OK del usuario.
 
 | Escena | Seg. | Qué se ve | Qué dice |
