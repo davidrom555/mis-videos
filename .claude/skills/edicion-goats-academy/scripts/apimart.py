@@ -4,13 +4,13 @@ La clave sale de la variable de entorno APIMART_API_KEY (nunca escribirla en arc
 Uso:
   apimart.py saldo
   apimart.py imagen --prompt "..." [--ref a.png --ref b.png] [--modelo banana|gpt] [--formato 9:16] --out img.png
-  apimart.py video  --prompt "..." --img cuadro.png [--modelo omni|veo|muse] [--seg 6] [--res 360p|720p] --out clip.mp4
+  apimart.py video  --prompt "..." --img cuadro.png [--modelo wan|omni|veo|muse] [--seg 6] [--res 480p|360p|720p] --out clip.mp4
   apimart.py bajar  URL out.mp4          (si una descarga falló: bajar de nuevo, NUNCA regenerar)
 Cada generación queda anotada con su costo en costos.jsonl (en la carpeta del --out)."""
 import argparse, json, os, subprocess, sys, time, urllib.request, urllib.error
 
 API = "https://api.apimart.ai/v1"
-VIDEO = {"omni": "gemini-omni-1.2-flash-ext", "veo": "veo3.1-fast", "muse": "muse-video-ext"}
+VIDEO = {"wan": "wan3.0-video", "omni": "gemini-omni-1.2-flash-ext", "veo": "veo3.1-fast", "muse": "muse-video-ext"}
 IMAGEN = {"banana": "gemini-nano-banana-2.1-ext", "gpt": "gpt-image-2"}
 
 
@@ -106,14 +106,20 @@ def imagen(a):
 
 def video(a):
     m = VIDEO.get(a.modelo, a.modelo)
-    if m.startswith("veo"):
+    if m.startswith("wan3"):
+        # resolución SIEMPRE explícita: si falta, ApiMart cobra 1080P (4 veces más caro que 480P)
+        # prompt_extend=False: que no reescriba el prompt ni el diálogo
+        cuerpo = {"model": m, "prompt": a.prompt, "duration": max(2, min(30, a.seg)), "resolution": (a.res or "480p").upper(),
+                  "aspect_ratio": a.formato, "image_urls": [subir(a.img)], "generation_type": "frame",
+                  "prompt_extend": False, "audio": True}
+    elif m.startswith("veo"):
         cuerpo = {"model": m, "prompt": a.prompt, "duration": 8, "aspect_ratio": a.formato,
                   "image_urls": [subir(a.img)], "generation_type": "frame"}
     elif m == "muse-video-ext":
         cuerpo = {"model": m, "prompt": a.prompt, "duration": min(10, a.seg), "resolution": "720p",
                   "aspect_ratio": a.formato, "image_urls": [subir(a.img)]}
     else:
-        cuerpo = {"model": m, "prompt": a.prompt, "duration": max(3, min(10, a.seg)), "resolution": a.res,
+        cuerpo = {"model": m, "prompt": a.prompt, "duration": max(3, min(10, a.seg)), "resolution": a.res or "360p",
                   "aspect_ratio": a.formato, "first_frame_image": subir(a.img)}
     tid = pedir("POST", "/videos/generations", cuerpo)["data"][0]["task_id"]
     print("enviada", tid, flush=True)
@@ -131,8 +137,8 @@ def main():
     i.add_argument("--modelo", default="banana"); i.add_argument("--formato", default="9:16"); i.add_argument("--out", required=True)
     v = sp.add_parser("video")
     v.add_argument("--prompt", required=True); v.add_argument("--img", required=True)
-    v.add_argument("--modelo", default="omni"); v.add_argument("--seg", type=int, default=6)
-    v.add_argument("--res", default="360p"); v.add_argument("--formato", default="9:16"); v.add_argument("--out", required=True)
+    v.add_argument("--modelo", default="wan"); v.add_argument("--seg", type=int, default=6)
+    v.add_argument("--res"); v.add_argument("--formato", default="9:16"); v.add_argument("--out", required=True)
     b = sp.add_parser("bajar"); b.add_argument("url"); b.add_argument("out")
     a = p.parse_args()
     if a.cmd == "saldo":

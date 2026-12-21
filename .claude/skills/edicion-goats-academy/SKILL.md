@@ -1,6 +1,6 @@
 ---
 name: edicion-goats-academy
-description: Edición Pro IA de GOATS Academy. Hace anuncios y reels verticales 9:16 con video IA por ApiMart (Veo 3.1, Gemini Omni, Muse) y los edita con el estilo que vende - réplica plano por plano de un anuncio ganador, presupuesto antes de gastar, voces nativas en rioplatense, verificación con Whisper, corte de silencios y trabadas, borrado de subtítulos quemados, subtítulos con palabra resaltada fuera de la cara, gancho, música con sidechain y control de calidad cuadro a cuadro. ACTIVAR cuando el usuario diga "edición goats", "edición pro IA", "hacé este anuncio con IA", "replicá este anuncio", "copiá este ad plano por plano", "sacale los silencios", "borrale los subtítulos", "ponele subtítulos", "editá este reel", "conectá ApiMart" o pase un video de referencia para hacer otro igual.
+description: Edición Pro IA de GOATS Academy. Hace anuncios y reels verticales 9:16 con video IA por ApiMart (Wan 3.0, Veo 3.1, Gemini Omni, Muse) y los edita con el estilo que vende - réplica plano por plano de un anuncio ganador, presupuesto antes de gastar, voces nativas en rioplatense, verificación con Whisper, corte de silencios y trabadas, borrado de subtítulos quemados, subtítulos con palabra resaltada fuera de la cara, gancho, música con sidechain y control de calidad cuadro a cuadro. ACTIVAR cuando el usuario diga "edición goats", "edición pro IA", "hacé este anuncio con IA", "replicá este anuncio", "copiá este ad plano por plano", "sacale los silencios", "borrale los subtítulos", "ponele subtítulos", "editá este reel", "conectá ApiMart" o pase un video de referencia para hacer otro igual.
 ---
 
 # Edición GOATS Academy · Edición Pro IA
@@ -24,11 +24,9 @@ Variables de uso: `PY=~/.venvs/goats/bin/python` y `S=<carpeta de esta skill>/sc
 
 ## Preferencias del usuario (valen siempre, salvo que pida otra cosa)
 - **Formato 9:16 y entrega en 480×854.**
-- **Gastar lo menos posible:**
-  - Tomas sin diálogo → `--modelo muse` (US$0,0024/s, lo más barato).
-  - Tomas con diálogo o producto/CTA → `--modelo omni --res 360p` (US$0,016/s).
-  - `veo` y `omni` en 720p, solo si el usuario lo aprueba para esa toma.
-  - Duración justa por toma, reutilizar planos e imágenes, y retomar solo lo que de verdad falla.
+- **Modelo de video: Wan 3.0 en 480P** (`--modelo wan --res 480p`, ya es el valor por defecto). Nunca mandar una toma sin resolución: ApiMart cobraría 1080P. Otro modelo, 720p/1080p o `wan3.0-video-prime`, solo si el usuario lo aprueba.
+- **Gastar lo menos posible:** duración justa por toma, reutilizar planos e imágenes, y retomar solo lo que de verdad falla.
+- **No generar nada sin el OK explícito del usuario.**
 - Llevar cada toma a 480×854 **antes** de montar y poner textos, para que las letras salgan nítidas:
   `ffmpeg -i toma.mp4 -vf "scale=480:854:force_original_aspect_ratio=increase:flags=lanczos,crop=480:854,setsar=1" -c:v libx264 -crf 18 -c:a copy toma_480.mp4`
 
@@ -61,7 +59,7 @@ Mirar cada imagen antes de animarla (caras, manos, gente de más, texto inventad
 
 ### Paso 5 · Tomas de video
 ```
-$PY $S/apimart.py video --modelo omni --res 360p --img img/escena_A.png --seg 6 --prompt "..." --out clips/A1.mp4
+$PY $S/apimart.py video --modelo wan --res 480p --img img/escena_A.png --seg 6 --prompt "..." --out clips/A1.mp4
 ```
 - El diálogo va **dentro del prompt, entre comillas, exacto**, para que el personaje hable con su voz nativa y labios sincronizados. Nada de voz aparte + lip-sync: se nota falso.
 - Describir la voz igual en todas las tomas del personaje («voz grave de hombre de 70 años, porteño, pausado»).

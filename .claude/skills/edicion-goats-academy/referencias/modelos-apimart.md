@@ -5,7 +5,8 @@ Precios medidos en diciembre 2026: confirmarlos con `apimart.py saldo` antes y d
 ## Video
 | Alias en apimart.py | Modelo | Precio aprox. | Cuándo usarlo |
 |---|---|---|---|
-| `omni` | gemini-omni-1.2-flash-ext | US$0,016/s en 360p · US$0,024/s en 720p | **El de todos los días.** Primer cuadro exacto de la imagen, habla bien rioplatense, 3–10 s, se paga lo justo. |
+| `wan` | wan3.0-video | 480P: US$0,033–0,042/s · 720P: US$0,066–0,083/s · 1080P: el doble de 720P (publicado, sin medir) | **El elegido por el usuario, en 480P.** Imagen como primer cuadro, audio incluido sin costo extra, 2–30 s. Doc: docs.apimart.ai/en/api-reference/videos/wan3.0-video/generation |
+| `omni` | gemini-omni-1.2-flash-ext | US$0,016/s en 360p · US$0,024/s en 720p | Alternativa más barata en 360p. Primer cuadro exacto de la imagen, habla bien rioplatense, 3–10 s, se paga lo justo. |
 | `veo` | veo3.1-fast | US$0,60 por toma de 8 s | Escenas de mucho movimiento o calidad de cine. Duración fija 8 s. Puede cambiar la voz entre tomas: describirla siempre igual. |
 | `muse` | muse-video-ext | US$0,0024/s (720p) | Lo más barato. La imagen solo guía (no es el primer cuadro exacto), a veces mete gente de más o se come palabras, y bloquea tomas con producto/CTA. Usar para planos sin diálogo importante. |
 
